@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Design Mastery — Beginner to Advanced</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: #2a2a38;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --accent4: #10b981;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --red: #ef4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: 'SYSTEM\ADESIGN';
+    white-space: pre;
+    position: absolute;
+    right: -20px;
+    top: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 120px;
+    font-weight: 800;
+    color: rgba(0,229,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -4px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .badge::before { content: '▶'; font-size: 8px; }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 560px;
+    font-weight: 300;
+    margin-bottom: 36px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ROADMAP OVERVIEW */
+  .section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .section-desc { color: var(--muted); margin-bottom: 36px; font-size: 15px; }
+
+  /* PHASE TIMELINE */
+  .phases { display: flex; flex-direction: column; gap: 0; }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    position: relative;
+  }
+
+  .phase-left {
+    padding: 24px 32px 24px 0;
+    border-right: 2px solid var(--border);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .phase-left::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+
+  .phase:nth-child(1) .phase-left::after { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .phase:nth-child(2) .phase-left::after { background: var(--accent2); box-shadow: 0 0 12px var(--accent2); }
+  .phase:nth-child(3) .phase-left::after { background: var(--accent3); box-shadow: 0 0 12px var(--accent3); }
+  .phase:nth-child(4) .phase-left::after { background: var(--accent4); box-shadow: 0 0 12px var(--accent4); }
+
+  .phase-week {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .phase-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .phase:nth-child(1) .phase-name { color: var(--accent); }
+  .phase:nth-child(2) .phase-name { color: var(--accent2); }
+  .phase:nth-child(3) .phase-name { color: var(--accent3); }
+  .phase:nth-child(4) .phase-name { color: var(--accent4); }
+
+  .phase-right { padding: 24px 0 24px 32px; }
+
+  .phase-right h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .topic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* MODULE CARDS */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .module-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .mod-1::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .mod-2::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .mod-3::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .mod-4::before { background: linear-gradient(90deg, var(--accent4), transparent); }
+  .mod-5::before { background: linear-gradient(90deg, var(--red), transparent); }
+  .mod-6::before { background: linear-gradient(90deg, #ec4899, transparent); }
+  .mod-7::before { background: linear-gradient(90deg, #6366f1, transparent); }
+  .mod-8::before { background: linear-gradient(90deg, #14b8a6, transparent); }
+
+  .mod-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .module-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .module-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .module-card ul li {
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .module-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+  }
+
+  .duration-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  /* DIAGRAM SECTION */
+  .diagram-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+
+  .diagram-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .diagram-title::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  /* SVG Diagrams */
+  svg { max-width: 100%; }
+
+  /* RESOURCES */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .resource-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    transition: border-color 0.2s;
+  }
+
+  .resource-card:hover { border-color: var(--accent2); }
+
+  .res-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+
+  .res-yt { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+  .res-book { background: rgba(245,158,11,0.1); color: var(--accent3); border: 1px solid rgba(245,158,11,0.2); }
+  .res-site { background: rgba(0,229,255,0.08); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
+  .res-course { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+
+  .resource-card h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .resource-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .resource-card a { color: var(--accent); font-size: 11px; font-family: 'Space Mono', monospace; text-decoration: none; display: block; margin-top: 8px; }
+  .resource-card a:hover { text-decoration: underline; }
+
+  /* CHECKLIST */
+  .checklist { display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    border-radius: 8px;
+  }
+
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .check-item span { font-size: 14px; color: var(--text); }
+  .check-item small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  /* AI SECTION */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .ai-card {
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(124,58,237,0.05) 100%);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .ai-icon { font-size: 24px; margin-bottom: 10px; }
+  .ai-card h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .ai-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .phase { grid-template-columns: 100px 1fr; }
+    .phase-name { font-size: 13px; }
+    .hero::after { display: none; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">8-Week Curriculum · System Design Mastery</div>
+    <h1>From Zero to<br><span>System Architect</span></h1>
+    <p class="hero-sub">A structured, project-driven curriculum to master modern system design and architecture — including AI-powered systems — in 2 months.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Weeks</span></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">Modules</span></div>
+      <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Diagrams</span></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Resources</span></div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section">
+    <div class="section-tag">// Learning Roadmap</div>
+    <h2>8-Week Phase Breakdown</h2>
+    <p class="section-desc">Structured progression from core fundamentals to AI-native distributed systems.</p>
+
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-left">
+          <span class="phase-week">Week 1–2</span>
+          <span class="phase-name">FOUNDATION</span>
+        </div>
+        <div class="phase-right">
+          <h3>CS Fundamentals + Networking Basics</h3>
+          <div class="topic-pills">
+            <span class="pill">OSI Model</span>
+            <span class="pill">HTTP/HTTPS</span>
+            <span class="pill">DNS</span>
+            <span class="pill">TCP/IP</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">WebSockets</span>
+            <span class="pill">Latency vs Throughput</span>
+            <span class="pill">CAP Theorem</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Build the mental model of how data moves across the internet and why distributed systems exist.</p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <span class="phase-week">Week 3–4</span>
+          <span class="phase-name">CORE DESIGN</span>
+        </div>
+        <div class="phase-right">
+          <h3>Scalability, Databases & Caching</h3>
+          <div class="topic-pills">
+            <span class="pill">Load Balancing</span>
+            <span class="pill">Horizontal Scaling</span>
+            <span class="pill">SQL vs NoSQL</span>
+            <span class="pill">Sharding</span>
+            <span class="pill">Replication</span>
+            <span class="pill">Redis</span>
+            <span class="pill">CDN</span>
+            <span class="pill">Message Queues</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Learn how systems handle millions of users without falling apart. Deep dive into data storage strategies.</p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <span class="phase-week">Week 5–6</span>
+          <span class="phase-name">ADVANCED</span>
+        </div>
+        <div class="phase-right">
+          <h3>Microservices, Event-Driven & Reliability</h3>
+          <div class="topic-pills">
+            <span class="pill">Microservices</span>
+            <span class="pill">API Gateway</span>
+            <span class="pill">Kafka</span>
+            <span class="pill">Event Sourcing</span>
+            <span class="pill">CQRS</span>
+            <span class="pill">Circuit Breaker</span>
+            <span class="pill">Rate Limiting</span>
+            <span class="pill">Service Mesh</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Understand how Netflix, Uber, and Amazon build resilient systems that survive failures gracefully.</p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-left">
+          <span class="phase-week">Week 7–8</span>
+          <span class="phase-name">AI SYSTEMS</span>
+        </div>
+        <div class="phase-right">
+          <h3>AI-Native Architecture + Real Projects</h3>
+          <div class="topic-pills">
+            <span class="pill">LLM Infrastructure</span>
+            <span class="pill">Vector Databases</span>
+            <span class="pill">RAG Pipelines</span>
+            <span class="pill">ML Model Serving</span>
+            <span class="pill">AI Gateways</span>
+            <span class="pill">Embedding APIs</span>
+            <span class="pill">Feature Stores</span>
+            <span class="pill">GPU Clusters</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Design systems that incorporate AI at scale — from ChatGPT-like apps to recommendation engines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="section">
+    <div class="section-tag">// Curriculum Modules</div>
+    <h2>12 Core Modules</h2>
+    <p class="section-desc">Each module includes theory, real-world case studies, and hands-on architecture exercises.</p>
+
+    <div class="modules-grid">
+
+      <div class="module-card mod-1">
+        <div class="mod-num">Module 01 · Week 1</div>
+        <h3>Networking & Communication Protocols</h3>
+        <ul>
+          <li>OSI Model layers explained simply</li>
+          <li>HTTP/1.1 vs HTTP/2 vs HTTP/3</li>
+          <li>WebSockets & Server-Sent Events</li>
+          <li>gRPC vs REST vs GraphQL</li>
+          <li>DNS resolution deep-dive</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-2">
+        <div class="mod-num">Module 02 · Week 1–2</div>
+        <h3>Core System Design Concepts</h3>
+        <ul>
+          <li>Latency, Throughput, Availability</li>
+          <li>CAP Theorem & PACELC</li>
+          <li>Consistency models explained</li>
+          <li>Fault tolerance & redundancy</li>
+          <li>SLA / SLO / SLI definitions</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-3">
+        <div class="mod-num">Module 03 · Week 2</div>
+        <h3>Databases Deep Dive</h3>
+        <ul>
+          <li>Relational vs NoSQL (when to use what)</li>
+          <li>Database indexing & query optimization</li>
+          <li>Sharding strategies (hash, range, geo)</li>
+          <li>Read replicas & master-slave replication</li>
+          <li>NewSQL: CockroachDB, Spanner</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-4">
+        <div class="mod-num">Module 04 · Week 3</div>
+        <h3>Caching Architecture</h3>
+        <ul>
+          <li>Cache-aside, write-through, write-back</li>
+          <li>Redis internals & data structures</li>
+          <li>CDN architecture (Cloudflare, Fastly)</li>
+          <li>Cache invalidation strategies</li>
+          <li>Distributed caching patterns</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-5">
+        <div class="mod-num">Module 05 · Week 3–4</div>
+        <h3>Load Balancing & Scalability</h3>
+        <ul>
+          <li>L4 vs L7 load balancers</li>
+          <li>Horizontal vs vertical scaling</li>
+          <li>Auto-scaling groups (AWS/GCP)</li>
+          <li>Consistent hashing explained</li>
+          <li>Stateless service design</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-6">
+        <div class="mod-num">Module 06 · Week 4</div>
+        <h3>Message Queues & Async Systems</h3>
+        <ul>
+          <li>Kafka architecture & partitions</li>
+          <li>RabbitMQ vs Kafka vs SQS</li>
+          <li>Event-driven architecture patterns</li>
+          <li>Exactly-once delivery semantics</li>
+          <li>Dead letter queues & retries</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-7">
+        <div class="mod-num">Module 07 · Week 5</div>
+        <h3>Microservices Architecture</h3>
+        <ul>
+          <li>Monolith → Microservices migration</li>
+          <li>Service discovery & registry</li>
+          <li>API Gateway patterns</li>
+          <li>Inter-service communication</li>
+          <li>Distributed tracing (Jaeger, Zipkin)</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-8">
+        <div class="mod-num">Module 08 · Week 5–6</div>
+        <h3>Reliability & Resilience Patterns</h3>
+        <ul>
+          <li>Circuit Breaker pattern</li>
+          <li>Bulkhead & Retry patterns</li>
+          <li>Chaos engineering principles</li>
+          <li>Distributed transactions (Saga, 2PC)</li>
+          <li>Idempotency design</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-1">
+        <div class="mod-num">Module 09 · Week 6</div>
+        <h3>Security Architecture</h3>
+        <ul>
+          <li>OAuth 2.0 & JWT flows</li>
+          <li>mTLS in microservices</li>
+          <li>Rate limiting & DDoS protection</li>
+          <li>Zero-trust architecture</li>
+          <li>Secrets management (Vault)</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-2">
+        <div class="mod-num">Module 10 · Week 7</div>
+        <h3>AI/ML System Design</h3>
+        <ul>
+          <li>ML pipeline architecture end-to-end</li>
+          <li>Feature stores (Feast, Tecton)</li>
+          <li>Model serving (TorchServe, Triton)</li>
+          <li>A/B testing & shadow deployment</li>
+          <li>Data versioning & lineage</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-3">
+        <div class="mod-num">Module 11 · Week 7–8</div>
+        <h3>LLM & RAG System Architecture</h3>
+        <ul>
+          <li>LLM inference at scale (vLLM, TGI)</li>
+          <li>Vector databases (Pinecone, Weaviate)</li>
+          <li>RAG pipeline design patterns</li>
+          <li>AI Gateway & prompt management</li>
+          <li>Streaming responses architecture</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+      <div class="module-card mod-4">
+        <div class="mod-num">Module 12 · Week 8</div>
+        <h3>Real-World System Design Interviews</h3>
+        <ul>
+          <li>Design Twitter/X Feed System</li>
+          <li>Design Uber/Lyft backend</li>
+          <li>Design YouTube/Netflix streaming</li>
+          <li>Design a ChatGPT-like system</li>
+          <li>Mock interviews + whiteboard practice</li>
+        </ul>
+        <span class="duration-tag">⏱ 5 days</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE DIAGRAMS -->
+  <section class="section">
+    <div class="section-tag">// Architecture Diagrams</div>
+    <h2>Real-World System Diagrams</h2>
+    <p class="section-desc">Visual blueprints of production-grade systems you'll learn to design.</p>
+
+    <!-- DIAGRAM 1: Basic Web App Architecture -->
+    <div class="diagram-wrap">
+      <div class="diagram-title">Diagram 1 — Scalable Web Application Architecture</div>
+      <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:'Space Mono',monospace;">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#00e5ff" opacity="0.6"/>
+          </marker>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Background boxes -->
+        <rect x="10" y="10" width="880" height="320" rx="8" fill="none" stroke="#2a2a38" stroke-width="1"/>
+
+        <!-- CLIENT -->
+        <rect x="30" y="130" width="90" height="50" rx="6" fill="#18181f" stroke="#00e5ff" stroke-width="1.5"/>
+        <text x="75" y="151" text-anchor="middle" fill="#00e5ff" font-size="9" filter="url(#glow)">CLIENTS</text>
+        <text x="75" y="165" text-anchor="middle" fill="#6b6b80" font-size="8">Web / Mobile</text>
+
+        <!-- CDN -->
+        <rect x="160" y="60" width="90" height="45" rx="6" fill="#18181f" stroke="#f59e0b" stroke-width="1"/>
+        <text x="205" y="80" text-anchor="middle" fill="#f59e0b" font-size="9">CDN</text>
+        <text x="205" y="94" text-anchor="middle" fill="#6b6b80" font-size="8">Cloudflare</text>
+
+        <!-- LOAD BALANCER -->
+        <rect x="160" y="130" width="100" height="50" rx="6" fill="#18181f" stroke="#7c3aed" stroke-width="1.5"/>
+        <text x="210" y="151" text-anchor="middle" fill="#a78bfa" font-size="9">LOAD</text>
+        <text x="210" y="165" text-anchor="middle" fill="#a78bfa" font-size="9">BALANCER</text>
+
+        <!-- API SERVERS -->
+        <rect x="310" y="85" width="90" height="42" rx="6" fill="#18181f" stroke="#10b981" stroke-width="1"/>
+        <text x="355" y="103" text-anchor="middle" fill="#10b981" font-size="9">API SERVER</text>
+        <text x="355" y="117" text-anchor="middle" fill="#6b6b80" font-size="8">Instance 1</text>
+
+        <rect x="310" y="140" width="90" height="42" rx="6" fill="#18181f" stroke="#10b981" stroke-width="1"/>
+        <text x="355" y="158" text-anchor="middle" fill="#10b981" font-size="9">API SERVER</text>
+        <text x="355" y="172" text-anchor="middle" fill="#6b6b80" font-size="8">Instance 2</text>
+
+        <rect x="310" y="195" width="90" height="42" rx="6" fill="#18181f" stroke="#10b981" stroke-width="1"/>
+        <text x="355" y="213" text-anchor="middle" fill="#10b981" font-size="9">API SERVER</text>
+        <text x="355" y="227" text-anchor="middle" fill="#6b6b80" font-size="8">Instance 3</text>
+
+        <!-- CACHE -->
+        <rect x="450" y="85" width="90" height="42" rx="6" fill="#18181f" stroke="#ef4444" stroke-width="1"/>
+        <text x="495" y="103" text-anchor="middle" fill="#ef4444" font-size="9">REDIS</text>
+        <text x="495" y="117" text-anchor="middle" fill="#6b6b80" font-size="8">Cache Layer</text>
+
+        <!-- MESSAGE QUEUE -->
+        <rect x="450" y="195" width="90" height="42" rx="6" fill="#18181f" stroke="#f59e0b" stroke-width="1"/>
+        <text x="495" y="213" text-anchor="middle" fill="#f59e0b" font-size="9">KAFKA</text>
+        <text x="495" y="227" text-anchor="middle" fill="#6b6b80" font-size="8">Event Queue</text>
+
+        <!-- PRIMARY DB -->
+        <rect x="590" y="85" width="95" height="42" rx="6" fill="#18181f" stroke="#00e5ff" stroke-width="1.5"/>
+        <text x="637" y="103" text-anchor="middle" fill="#00e5ff" font-size="9">PRIMARY DB</text>
+        <text x="637" y="117" text-anchor="middle" fill="#6b6b80" font-size="8">PostgreSQL</text>
+
+        <!-- REPLICA DB -->
+        <rect x="590" y="145" width="95" height="42" rx="6" fill="#18181f" stroke="#6b6b80" stroke-width="1"/>
+        <text x="637" y="163" text-anchor="middle" fill="#6b6b80" font-size="9">READ REPLICA</text>
+        <text x="637" y="177" text-anchor="middle" fill="#4a4a5a" font-size="8">PostgreSQL</text>
+
+        <!-- WORKER -->
+        <rect x="590" y="195" width="95" height="42" rx="6" fill="#18181f" stroke="#f59e0b" stroke-width="1"/>
+        <text x="637" y="213" text-anchor="middle" fill="#f59e0b" font-size="9">WORKERS</text>
+        <text x="637" y="227" text-anchor="middle" fill="#6b6b80" font-size="8">Background jobs</text>
+
+        <!-- OBJECT STORE -->
+        <rect x="740" y="115" width="100" height="42" rx="6" fill="#18181f" stroke="#ec4899" stroke-width="1"/>
+        <text x="790" y="133" text-anchor="middle" fill="#ec4899" font-size="9">OBJECT STORE</text>
+        <text x="790" y="147" text-anchor="middle" fill="#6b6b80" font-size="8">S3 / GCS</text>
+
+        <!-- MONITORING -->
+        <rect x="740" y="195" width="100" height="42" rx="6" fill="#18181f" stroke="#6366f1" stroke-width="1"/>
+        <text x="790" y="213" text-anchor="middle" fill="#6366f1" font-size="9">MONITORING</text>
+        <text x="790" y="227" text-anchor="middle" fill="#6b6b80" font-size="8">Datadog/Grafana</text>
+
+        <!-- ARROWS -->
+        <!-- Client → LB -->
+        <line x1="120" y1="155" x2="158" y2="155" stroke="#00e5ff" stroke-width="1.2" marker-end="url(#arrow)" opacity="0.6"/>
+        <!-- Client → CDN -->
+        <line x1="100" y1="140" x2="158" y2="95" stroke="#f59e0b" stroke-width="1" marker-end="url(#arrow)" opacity="0.4" stroke-dasharray="4,3"/>
+        <!-- LB → API servers -->
+        <line x1="260" y1="145" x2="308" y2="111" stroke="#7c3aed" stroke-width="1" marker-end="url(#arrow)" opacity="0.6"/>
+        <line x1="260" y1="155" x2="308" y2="161" stroke="#7c3aed" stroke-width="1" marker-end="url(#arrow)" opacity="0.6"/>
+        <line x1="260" y1="165" x2="308" y2="211" stroke="#7c3aed" stroke-width="1" marker-end="url(#arrow)" opacity="0.6"/>
+        <!-- API → Cache -->
+        <line x1="400" y1="106" x2="448" y2="106" stroke="#ef4444" stroke-width="1" marker-end="url(#arrow)" opacity="0.5"/>
+        <!-- API → Kafka -->
+        <line x1="400" y1="216" x2="448" y2="216" stroke="#f59e0b" stroke-width="1" marker-end="url(#arrow)" opacity="0.5"/>
+        <!-- API → DB -->
+        <line x1="400" y1="148" x2="588" y2="106" stroke="#00e5ff" stroke-width="1" marker-end="url(#arrow)" opacity="0.4"/>
+        <!-- Cache → DB -->
+        <line x1="540" y1="106" x2="588" y2="106" stroke="#00e5ff" stroke-width="1" marker-end="url(#arrow)" opacity="0.4"/>
+        <!-- DB → Replica -->
+        <line x1="637" y1="127" x2="637" y2="143" stroke="#6b6b80" stroke-width="1" marker-end="url(#arrow)" opacity="0.4" stroke-dasharray="4,3"/>
+        <!-- Kafka → Workers -->
+        <line x1="540" y1="216" x2="588" y2="216" stroke="#f59e0b" stroke-width="1" marker-end="url(#arrow)" opacity="0.5"/>
+        <!-- Workers → DB -->
+        <line x1="685" y1="200" x2="685" y2="170" stroke="#00e5ff" stroke-width="1" marker-end="url(#arrow)" opacity="0.3"/>
+        <!-- API → Object Store -->
+        <line x1="400" y1="127" x2="738" y2="136" stroke="#ec4899" stroke-width="1" marker-end="url(#arrow)" opacity="0.3" stroke-dasharray="4,3"/>
+
+        <!-- Labels at bottom -->
+        <text x="75" y="300" text-anchor="middle" fill="#4a4a5a" font-size="8">Users</text>
+        <text x="210" y="300" text-anchor="middle" fill="#4a4a5a" font-size="8">Edge Layer</text>
+        <text x="355" y="300" text-anchor="middle" fill="#4a4a5a" font-size="8">App Layer</text>
+        <text x="495" y="300" text-anchor="middle" fill="#4a4a5a" font-size="8">Cache/Queue</text>
+        <text x="637" y="300" text-anchor="middle" fill="#4a4a5a" font-size="8">Data Layer</text>
+        <text x="790" y="300" text-anchor="middle" fill="#4a4a5a" font-size="8">Storage/Obs.</text>
+      </svg>
+    </div>
+
+    <!-- DIAGRAM 2: Microservices Architecture -->
+    <div class="diagram-wrap">
+      <div class="diagram-title">Diagram 2 — Microservices Architecture (E-Commerce Platform)</div>
+      <svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:'Space Mono',monospace;">
+        <defs>
+          <marker id="arr2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#7c3aed" opacity="0.7"/>
+          </marker>
+          <marker id="arr3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#f59e0b" opacity="0.7"/>
+          </marker>
+        </defs>
+
+        <rect x="10" y="10" width="880" height="360" rx="8" fill="none" stroke="#2a2a38" stroke-width="1"/>
+
+        <!-- CLIENT -->
+        <rect x="25" y="155" width="80" height="45" rx="5" fill="#18181f" stroke="#00e5ff" stroke-width="1.5"/>
+        <text x="65" y="175" text-anchor="middle" fill="#00e5ff" font-size="9">CLIENT</text>
+        <text x="65" y="189" text-anchor="middle" fill="#6b6b80" font-size="8">App/Web</text>
+
+        <!-- API GATEWAY -->
+        <rect x="150" y="148" width="100" height="60" rx="5" fill="#18181f" stroke="#7c3aed" stroke-width="2"/>
+        <text x="200" y="170" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="bold">API GATEWAY</text>
+        <text x="200" y="184" text-anchor="middle" fill="#6b6b80" font-size="7">Auth · Rate Limit</text>
+        <text x="200" y="196" text-anchor="middle" fill="#6b6b80" font-size="7">Routing · SSL Term</text>
+
+        <!-- SERVICE MESH label -->
+        <rect x="295" y="25" width="445" height="310" rx="8" fill="none" stroke="#2a2a38" stroke-width="1" stroke-dasharray="6,4"/>
+        <text x="310" y="42" fill="#2a2a38" font-size="9">SERVICE MESH (Istio / Linkerd)</text>
+
+        <!-- USER SERVICE -->
+        <rect x="310" y="55" width="90" height="50" rx="5" fill="#18181f" stroke="#10b981" stroke-width="1.2"/>
+        <text x="355" y="75" text-anchor="middle" fill="#10b981" font-size="9">USER SVC</text>
+        <text x="355" y="89" text-anchor="middle" fill="#6b6b80" font-size="7">PostgreSQL</text>
+
+        <!-- ORDER SERVICE -->
+        <rect x="440" y="55" width="90" height="50" rx="5" fill="#18181f" stroke="#10b981" stroke-width="1.2"/>
+        <text x="485" y="75" text-anchor="middle" fill="#10b981" font-size="9">ORDER SVC</text>
+        <text x="485" y="89" text-anchor="middle" fill="#6b6b80" font-size="7">MySQL</text>
+
+        <!-- PRODUCT SERVICE -->
+        <rect x="570" y="55" width="100" height="50" rx="5" fill="#18181f" stroke="#10b981" stroke-width="1.2"/>
+        <text x="620" y="75" text-anchor="middle" fill="#10b981" font-size="9">PRODUCT SVC</text>
+        <text x="620" y="89" text-anchor="middle" fill="#6b6b80" font-size="7">MongoDB</text>
+
+        <!-- PAYMENT SERVICE -->
+        <rect x="310" y="165" width="90" height="50" rx="5" fill="#18181f" stroke="#ef4444" stroke-width="1.2"/>
+        <text x="355" y="185" text-anchor="middle" fill="#ef4444" font-size="9">PAYMENT SVC</text>
+        <text x="355" y="199" text-anchor="middle" fill="#6b6b80" font-size="7">Stripe API</text>
+
+        <!-- NOTIFICATION SERVICE -->
+        <rect x="440" y="165" width="100" height="50" rx="5" fill="#18181f" stroke="#f59e0b" stroke-width="1.2"/>
+        <text x="490" y="182" text-anchor="middle" fill="#f59e0b" font-size="9">NOTIF SVC</text>
+        <text x="490" y="196" text-anchor="middle" fill="#6b6b80" font-size="7">Email/SMS/Push</text>
+
+        <!-- SEARCH SERVICE -->
+        <rect x="570" y="165" width="100" height="50" rx="5" fill="#18181f" stroke="#6366f1" stroke-width="1.2"/>
+        <text x="620" y="185" text-anchor="middle" fill="#6366f1" font-size="9">SEARCH SVC</text>
+        <text x="620" y="199" text-anchor="middle" fill="#6b6b80" font-size="7">Elasticsearch</text>
+
+        <!-- EVENT BUS (Kafka) -->
+        <rect x="355" y="270" width="250" height="45" rx="5" fill="#18181f" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="480" y="290" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="bold">EVENT BUS — KAFKA</text>
+        <text x="480" y="305" text-anchor="middle" fill="#6b6b80" font-size="7">order.placed · payment.done · user.registered</text>
+
+        <!-- Arrows: Client → Gateway -->
+        <line x1="105" y1="178" x2="148" y2="178" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr2)" opacity="0.7"/>
+
+        <!-- Gateway → services -->
+        <line x1="250" y1="165" x2="308" y2="90" stroke="#7c3aed" stroke-width="1" opacity="0.5" marker-end="url(#arr2)"/>
+        <line x1="250" y1="172" x2="438" y2="90" stroke="#7c3aed" stroke-width="1" opacity="0.5" marker-end="url(#arr2)"/>
+        <line x1="250" y1="178" x2="568" y2="90" stroke="#7c3aed" stroke-width="1" opacity="0.5" marker-end="url(#arr2)"/>
+        <line x1="250" y1="185" x2="308" y2="195" stroke="#7c3aed" stroke-width="1" opacity="0.5" marker-end="url(#arr2)"/>
+        <line x1="250" y1="192" x2="438" y2="200" stroke="#7c3aed" stroke-width="1" opacity="0.5" marker-end="url(#arr2)"/>
+        <line x1="250" y1="198" x2="568" y2="200" stroke="#7c3aed" stroke-width="1" opacity="0.5" marker-end="url(#arr2)"/>
+
+        <!-- Services → Kafka -->
+        <line x1="355" y1="215" x2="420" y2="268" stroke="#f59e0b" stroke-width="1" opacity="0.4" marker-end="url(#arr3)" stroke-dasharray="4,3"/>
+        <line x1="485" y1="215" x2="482" y2="268" stroke="#f59e0b" stroke-width="1" opacity="0.4" marker-end="url(#arr3)" stroke-dasharray="4,3"/>
+        <line x1="485" y1="105" x2="480" y2="268" stroke="#f59e0b" stroke-width="1" opacity="0.3" marker-end="url(#arr3)" stroke-dasharray="4,3"/>
+      </svg>
+    </div>
+
+    <!-- DIAGRAM 3: AI/LLM System -->
+    <div class="diagram-wrap">
+      <div class="diagram-title">Diagram 3 — AI-Native System: LLM + RAG Architecture</div>
+      <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:'Space Mono',monospace;">
+        <defs>
+          <marker id="arr4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#a78bfa" opacity="0.8"/>
+          </marker>
+          <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:0.3"/>
+            <stop offset="100%" style="stop-color:#00e5ff;stop-opacity:0.1"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="10" y="10" width="880" height="380" rx="8" fill="none" stroke="#2a2a38" stroke-width="1"/>
+
+        <!-- USER -->
+        <rect x="25" y="170" width="80" height="50" rx="5" fill="#18181f" stroke="#00e5ff" stroke-width="1.5"/>
+        <text x="65" y="191" text-anchor="middle" fill="#00e5ff" font-size="9">USER</text>
+        <text x="65" y="205" text-anchor="middle" fill="#6b6b80" font-size="8">Query Input</text>
+
+        <!-- AI GATEWAY -->
+        <rect x="145" y="160" width="100" height="70" rx="5" fill="#18181f" stroke="#7c3aed" stroke-width="2"/>
+        <text x="195" y="182" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="bold">AI GATEWAY</text>
+        <text x="195" y="196" text-anchor="middle" fill="#6b6b80" font-size="7">Rate Limit</text>
+        <text x="195" y="208" text-anchor="middle" fill="#6b6b80" font-size="7">Auth / Cost Track</text>
+        <text x="195" y="220" text-anchor="middle" fill="#6b6b80" font-size="7">Model Router</text>
+
+        <!-- ORCHESTRATION -->
+        <rect x="295" y="155" width="110" height="80" rx="5" fill="url(#aiGrad)" stroke="#7c3aed" stroke-width="1.5"/>
+        <text x="350" y="178" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="bold">ORCHESTRATOR</text>
+        <text x="350" y="192" text-anchor="middle" fill="#6b6b80" font-size="7">LangChain / LlamaIndex</text>
+        <text x="350" y="206" text-anchor="middle" fill="#6b6b80" font-size="7">Prompt Management</text>
+        <text x="350" y="220" text-anchor="middle" fill="#6b6b80" font-size="7">Chain-of-Thought</text>
+
+        <!-- EMBEDDING MODEL -->
+        <rect x="455" y="65" width="100" height="50" rx="5" fill="#18181f" stroke="#10b981" stroke-width="1.2"/>
+        <text x="505" y="85" text-anchor="middle" fill="#10b981" font-size="9">EMBED MODEL</text>
+        <text x="505" y="99" text-anchor="middle" fill="#6b6b80" font-size="7">text-embedding-3</text>
+
+        <!-- VECTOR DB -->
+        <rect x="455" y="140" width="100" height="55" rx="5" fill="#18181f" stroke="#6366f1" stroke-width="1.5"/>
+        <text x="505" y="160" text-anchor="middle" fill="#6366f1" font-size="9">VECTOR DB</text>
+        <text x="505" y="174" text-anchor="middle" fill="#6b6b80" font-size="7">Pinecone / Weaviate</text>
+        <text x="505" y="186" text-anchor="middle" fill="#6b6b80" font-size="7">Semantic Search</text>
+
+        <!-- KNOWLEDGE BASE -->
+        <rect x="455" y="215" width="100" height="55" rx="5" fill="#18181f" stroke="#f59e0b" stroke-width="1.2"/>
+        <text x="505" y="235" text-anchor="middle" fill="#f59e0b" font-size="9">KNOWLEDGE</text>
+        <text x="505" y="249" text-anchor="middle" fill="#f59e0b" font-size="9">BASE</text>
+        <text x="505" y="263" text-anchor="middle" fill="#6b6b80" font-size="7">Docs / PDFs / DBs</text>
+
+        <!-- LLM -->
+        <rect x="615" y="140" width="110" height="75" rx="5" fill="url(#aiGrad)" stroke="#00e5ff" stroke-width="2"/>
+        <text x="670" y="165" text-anchor="middle" fill="#00e5ff" font-size="10" font-weight="bold">LLM</text>
+        <text x="670" y="180" text-anchor="middle" fill="#6b6b80" font-size="7">GPT-4 / Claude / Llama</text>
+        <text x="670" y="194" text-anchor="middle" fill="#6b6b80" font-size="7">Context + Retrieved Docs</text>
+        <text x="670" y="208" text-anchor="middle" fill="#6b6b80" font-size="7">Streaming Response</text>
+
+        <!-- CACHE -->
+        <rect x="615" y="60" width="100" height="50" rx="5" fill="#18181f" stroke="#ef4444" stroke-width="1"/>
+        <text x="665" y="80" text-anchor="middle" fill="#ef4444" font-size="9">RESP CACHE</text>
+        <text x="665" y="94" text-anchor="middle" fill="#6b6b80" font-size="7">Semantic Cache</text>
+
+        <!-- OBSERVABILITY -->
+        <rect x="615" y="255" width="100" height="55" rx="5" fill="#18181f" stroke="#ec4899" stroke-width="1"/>
+        <text x="665" y="275" text-anchor="middle" fill="#ec4899" font-size="9">OBSERVABILITY</text>
+        <text x="665" y="289" text-anchor="middle" fill="#6b6b80" font-size="7">LangSmith / Langfuse</text>
+        <text x="665" y="303" text-anchor="middle" fill="#6b6b80" font-size="7">Latency · Token Cost</text>
+
+        <!-- DATA INGESTION pipeline at bottom -->
+        <rect x="145" y="320" width="480" height="50" rx="5" fill="#18181f" stroke="#f59e0b" stroke-width="1" stroke-dasharray="5,3"/>
+        <text x="385" y="340" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="bold">DATA INGESTION PIPELINE</text>
+        <text x="385" y="356" text-anchor="middle" fill="#6b6b80" font-size="7">Chunk → Embed → Upsert to Vector DB | Scheduled / Real-time</text>
+
+        <!-- ARROWS -->
+        <line x1="105" y1="195" x2="143" y2="195" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr4)" opacity="0.7"/>
+        <line x1="245" y1="195" x2="293" y2="195" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arr4)" opacity="0.7"/>
+        <!-- Orchestrator → Vector DB -->
+        <line x1="405" y1="185" x2="453" y2="175" stroke="#6366f1" stroke-width="1.2" marker-end="url(#arr4)" opacity="0.6"/>
+        <!-- Orchestrator → Embed -->
+        <line x1="405" y1="175" x2="453" y2="100" stroke="#10b981" stroke-width="1" marker-end="url(#arr4)" opacity="0.5"/>
+        <!-- Embed → Vector DB -->
+        <line x1="505" y1="115" x2="505" y2="138" stroke="#10b981" stroke-width="1" marker-end="url(#arr4)" opacity="0.5"/>
+        <!-- Vector DB → Orchestrator (retrieval) -->
+        <line x1="455" y1="165" x2="407" y2="185" stroke="#6366f1" stroke-width="1" opacity="0.4" stroke-dasharray="4,3" marker-end="url(#arr4)"/>
+        <!-- Orchestrator → LLM -->
+        <line x1="405" y1="195" x2="613" y2="185" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr4)" opacity="0.6"/>
+        <!-- LLM → Cache -->
+        <line x1="665" y1="140" x2="665" y2="112" stroke="#ef4444" stroke-width="1" marker-end="url(#arr4)" opacity="0.4" stroke-dasharray="4,3"/>
+        <!-- LLM → Observability -->
+        <line x1="665" y1="215" x2="665" y2="253" stroke="#ec4899" stroke-width="1" marker-end="url(#arr4)" opacity="0.4" stroke-dasharray="4,3"/>
+        <!-- Knowledge → Embed -->
+        <line x1="505" y1="215" x2="505" y2="195" stroke="#f59e0b" stroke-width="1" marker-end="url(#arr4)" opacity="0.4" stroke-dasharray="4,3"/>
+        <!-- Ingestion pipeline arrows -->
+        <line x1="385" y1="320" x2="505" y2="270" stroke="#f59e0b" stroke-width="1" marker-end="url(#arr4)" opacity="0.3" stroke-dasharray="3,3"/>
+      </svg>
+    </div>
+
+    <!-- DIAGRAM 4: ML Pipeline -->
+    <div class="diagram-wrap">
+      <div class="diagram-title">Diagram 4 — End-to-End ML Pipeline for Production</div>
+      <svg viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:'Space Mono',monospace;">
+        <defs>
+          <marker id="arr5" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#10b981" opacity="0.8"/>
+          </marker>
+        </defs>
+
+        <rect x="10" y="10" width="860" height="180" rx="8" fill="none" stroke="#2a2a38" stroke-width="1"/>
+
+        <!-- Steps as pipeline blocks -->
+        <!-- 1 DATA -->
+        <rect x="25" y="65" width="85" height="60" rx="5" fill="#18181f" stroke="#00e5ff" stroke-width="1.2"/>
+        <text x="67" y="88" text-anchor="middle" fill="#00e5ff" font-size="8">DATA</text>
+        <text x="67" y="100" text-anchor="middle" fill="#6b6b80" font-size="7">Collection</text>
+        <text x="67" y="113" text-anchor="middle" fill="#6b6b80" font-size="7">S3 / Kafka</text>
+
+        <!-- 2 PROCESS -->
+        <rect x="140" y="65" width="85" height="60" rx="5" fill="#18181f" stroke="#10b981" stroke-width="1.2"/>
+        <text x="182" y="88" text-anchor="middle" fill="#10b981" font-size="8">FEATURE</text>
+        <text x="182" y="100" text-anchor="middle" fill="#10b981" font-size="8">ENG</text>
+        <text x="182" y="113" text-anchor="middle" fill="#6b6b80" font-size="7">Spark / Pandas</text>
+
+        <!-- 3 FEATURE STORE -->
+        <rect x="255" y="65" width="85" height="60" rx="5" fill="#18181f" stroke="#10b981" stroke-width="1.2"/>
+        <text x="297" y="88" text-anchor="middle" fill="#10b981" font-size="8">FEATURE</text>
+        <text x="297" y="100" text-anchor="middle" fill="#10b981" font-size="8">STORE</text>
+        <text x="297" y="113" text-anchor="middle" fill="#6b6b80" font-size="7">Feast / Tecton</text>
+
+        <!-- 4 TRAINING -->
+        <rect x="370" y="65" width="85" height="60" rx="5" fill="#18181f" stroke="#a78bfa" stroke-width="1.2"/>
+        <text x="412" y="88" text-anchor="middle" fill="#a78bfa" font-size="8">MODEL</text>
+        <text x="412" y="100" text-anchor="middle" fill="#a78bfa" font-size="8">TRAINING</text>
+        <text x="412" y="113" text-anchor="middle" fill="#6b6b80" font-size="7">GPU Cluster</text>
+
+        <!-- 5 REGISTRY -->
+        <rect x="485" y="65" width="85" height="60" rx="5" fill="#18181f" stroke="#f59e0b" stroke-width="1.2"/>
+        <text x="527" y="88" text-anchor="middle" fill="#f59e0b" font-size="8">MODEL</text>
+        <text x="527" y="100" text-anchor="middle" fill="#f59e0b" font-size="8">REGISTRY</text>
+        <text x="527" y="113" text-anchor="middle" fill="#6b6b80" font-size="7">MLflow / W&amp;B</text>
+
+        <!-- 6 SERVING -->
+        <rect x="600" y="65" width="85" height="60" rx="5" fill="#18181f" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="642" y="88" text-anchor="middle" fill="#ef4444" font-size="8">MODEL</text>
+        <text x="642" y="100" text-anchor="middle" fill="#ef4444" font-size="8">SERVING</text>
+        <text x="642" y="113" text-anchor="middle" fill="#6b6b80" font-size="7">Triton / TorchServe</text>
+
+        <!-- 7 MONITOR -->
+        <rect x="715" y="65" width="90" height="60" rx="5" fill="#18181f" stroke="#ec4899" stroke-width="1.2"/>
+        <text x="760" y="88" text-anchor="middle" fill="#ec4899" font-size="8">MONITOR</text>
+        <text x="760" y="100" text-anchor="middle" fill="#ec4899" font-size="8">&amp; RETRAIN</text>
+        <text x="760" y="113" text-anchor="middle" fill="#6b6b80" font-size="7">Drift Detection</text>
+
+        <!-- ARROWS -->
+        <line x1="110" y1="95" x2="138" y2="95" stroke="#10b981" stroke-width="1.2" marker-end="url(#arr5)" opacity="0.7"/>
+        <line x1="225" y1="95" x2="253" y2="95" stroke="#10b981" stroke-width="1.2" marker-end="url(#arr5)" opacity="0.7"/>
+        <line x1="340" y1="95" x2="368" y2="95" stroke="#10b981" stroke-width="1.2" marker-end="url(#arr5)" opacity="0.7"/>
+        <line x1="455" y1="95" x2="483" y2="95" stroke="#10b981" stroke-width="1.2" marker-end="url(#arr5)" opacity="0.7"/>
+        <line x1="570" y1="95" x2="598" y2="95" stroke="#10b981" stroke-width="1.2" marker-end="url(#arr5)" opacity="0.7"/>
+        <line x1="685" y1="95" x2="713" y2="95" stroke="#10b981" stroke-width="1.2" marker-end="url(#arr5)" opacity="0.7"/>
+        <!-- Retrain feedback -->
+        <path d="M 760 125 Q 760 160 412 160 Q 412 140 412 127" fill="none" stroke="#ec4899" stroke-width="1" stroke-dasharray="4,3" opacity="0.4" marker-end="url(#arr5)"/>
+
+        <!-- CI/CD label -->
+        <text x="440" y="30" text-anchor="middle" fill="#2a2a38" font-size="8">CI/CD PIPELINE — Automated Testing, Versioning, Deployment</text>
+        <line x1="25" y1="35" x2="855" y2="35" stroke="#2a2a38" stroke-width="0.5" stroke-dasharray="4,4"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- AI DESIGN PATTERNS -->
+  <section class="section">
+    <div class="section-tag">// AI Architecture Patterns</div>
+    <h2>Modern AI System Patterns</h2>
+    <p class="section-desc">Critical patterns you must know for designing AI-native applications in 2025+.</p>
+
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-icon">🧠</div>
+        <h4>RAG (Retrieval-Augmented Generation)</h4>
+        <p>Combine LLMs with your own knowledge base. Chunk documents → embed → store in vector DB → retrieve on query → augment prompt → generate.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-icon">⚡</div>
+        <h4>Semantic Caching</h4>
+        <p>Cache LLM responses by semantic similarity, not exact match. Save 60-80% token costs on repeated similar queries using cosine similarity thresholds.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-icon">🔀</div>
+        <h4>LLM Gateway / Router</h4>
+        <p>Route different request types to different models (cheap vs. capable). Implement fallback chains: GPT-4 → Claude → Llama based on cost/latency SLAs.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-icon">🔁</div>
+        <h4>Agentic Loop Architecture</h4>
+        <p>LLM as an agent: perceive → think → act → observe → repeat. Design tool-calling systems with safe sandboxing and human-in-the-loop checkpoints.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-icon">📊</div>
+        <h4>Feature Store Pattern</h4>
+        <p>Centralize ML features for reuse across models. Separate online (low-latency Redis) and offline (batch Hive/Spark) feature stores with point-in-time correctness.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-icon">🚦</div>
+        <h4>Shadow Deployment</h4>
+        <p>Run new model in shadow alongside production. Compare outputs without affecting users. Gradually shift traffic: 1% → 10% → 50% → 100% with automated rollback.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="section">
+    <div class="section-tag">// Learning Resources</div>
+    <h2>Best Resources by Category</h2>
+    <p class="section-desc">Curated, vetted resources — only the ones that actually get you to job-ready.</p>
+
+    <div class="resources-grid">
+      <!-- YouTube -->
+      <div class="resource-card">
+        <span class="res-type res-yt">▶ YouTube</span>
+        <h4>Gaurav Sen</h4>
+        <p>Best YouTube channel for system design. Clean animations, real-world examples. Start here for fundamentals.</p>
+        <a href="https://youtube.com/@gkcs" target="_blank">youtube.com/@gkcs →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-yt">▶ YouTube</span>
+        <h4>ByteByteGo (Alex Xu)</h4>
+        <p>Author of System Design Interview books. Short animated videos covering every major system design concept.</p>
+        <a href="https://youtube.com/@ByteByteGo" target="_blank">youtube.com/@ByteByteGo →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-yt">▶ YouTube</span>
+        <h4>Arpit Bhayani</h4>
+        <p>Deep technical dives into databases, distributed systems, and backend engineering with real code examples.</p>
+        <a href="https://youtube.com/@AsliEngineering" target="_blank">youtube.com/@AsliEngineering →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-yt">▶ YouTube</span>
+        <h4>Hussein Nasser</h4>
+        <p>Deep backend fundamentals: proxies, databases, networking, protocols. Extremely thorough explanations.</p>
+        <a href="https://youtube.com/@hnasr" target="_blank">youtube.com/@hnasr →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-yt">▶ YouTube</span>
+        <h4>Fireship</h4>
+        <p>Quick, high-density videos on modern tools and architectures. Great for staying current with AI/cloud trends.</p>
+        <a href="https://youtube.com/@Fireship" target="_blank">youtube.com/@Fireship →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-yt">▶ YouTube</span>
+        <h4>Martin Kleppmann (Cambridge)</h4>
+        <p>Author of DDIA. His lecture series on distributed systems is graduate-level gold. Watch after Week 4.</p>
+        <a href="https://youtube.com/playlist?list=PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB" target="_blank">Cambridge Lectures →</a>
+      </div>
+
+      <!-- Books -->
+      <div class="resource-card">
+        <span class="res-type res-book">📖 Book</span>
+        <h4>Designing Data-Intensive Applications</h4>
+        <p>Martin Kleppmann. The bible of distributed systems. Read chapters 1-5 in Week 2-3. Essential for senior roles.</p>
+        <a href="https://dataintensive.net" target="_blank">dataintensive.net →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-book">📖 Book</span>
+        <h4>System Design Interview Vol 1 & 2</h4>
+        <p>Alex Xu. Most interview-relevant book. Vol 1 for foundations, Vol 2 for advanced real-world systems.</p>
+        <a href="https://bytebytego.com" target="_blank">bytebytego.com →</a>
+      </div>
+
+      <!-- Websites -->
+      <div class="resource-card">
+        <span class="res-type res-site">🌐 Site</span>
+        <h4>High Scalability</h4>
+        <p>Real architecture breakdowns of Twitter, Netflix, Airbnb, Amazon from their own engineering blogs.</p>
+        <a href="https://highscalability.com" target="_blank">highscalability.com →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-site">🌐 Site</span>
+        <h4>Engineering Blogs Collection</h4>
+        <p>Read how Uber, Stripe, Cloudflare, Discord actually build things. Primary sources beat any course.</p>
+        <a href="https://github.com/kilimchoi/engineering-blogs" target="_blank">github: engineering-blogs →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-site">🌐 Site</span>
+        <h4>The System Design Primer</h4>
+        <p>Most starred GitHub repo for system design. Comprehensive notes, diagrams, and flash cards. Free forever.</p>
+        <a href="https://github.com/donnemartin/system-design-primer" target="_blank">github: system-design-primer →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-site">🌐 AI</span>
+        <h4>Chip Huyen — AI Engineering</h4>
+        <p>Best resource for AI system design. Her blog and book cover ML infrastructure, LLM deployment, and RAG.</p>
+        <a href="https://huyenchip.com" target="_blank">huyenchip.com →</a>
+      </div>
+
+      <!-- Courses -->
+      <div class="resource-card">
+        <span class="res-type res-course">🎓 Course</span>
+        <h4>Grokking System Design — Educative</h4>
+        <p>Structured course with interactive diagrams. Best for interview prep. Covers 30+ real-world systems.</p>
+        <a href="https://educative.io/courses/grokking-modern-system-design-interview" target="_blank">educative.io →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-course">🎓 Course</span>
+        <h4>MIT 6.824 Distributed Systems</h4>
+        <p>Free MIT course. Labs include building Raft, MapReduce, and distributed KV stores. Hardcore but worth it.</p>
+        <a href="https://pdos.csail.mit.edu/6.824" target="_blank">pdos.csail.mit.edu/6.824 →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-course">🎓 AI Course</span>
+        <h4>LLM Bootcamp — Full Stack Deep Learning</h4>
+        <p>Free lectures on building production LLM apps. Covers RAG, fine-tuning, deployment, and evaluation.</p>
+        <a href="https://fullstackdeeplearning.com/llm-bootcamp" target="_blank">fullstackdeeplearning.com →</a>
+      </div>
+
+      <div class="resource-card">
+        <span class="res-type res-course">🎓 Practice</span>
+        <h4>Pramp / Exponent</h4>
+        <p>Mock system design interviews with real engineers. Practice is 50% of passing — start Week 6 onwards.</p>
+        <a href="https://tryexponent.com" target="_blank">tryexponent.com →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERVIEW CHECKLIST -->
+  <section class="section">
+    <div class="section-tag">// Interview Readiness</div>
+    <h2>Job Interview Checklist</h2>
+    <p class="section-desc">Can you answer all of these after 8 weeks? Check yourself before your first interview.</p>
+
+    <div class="checklist">
+      <div class="check-item"><div class="check-box"></div><div><span>Design a URL shortener (bit.ly)</span><small>Tests: hashing, DB choice, caching, redirect latency</small></div></div>
+      <div class="check-item"><div class="check-box"></div><div><span>Design a Twitter/X-like newsfeed</span><small>Tests: fan-out, timeline generation, celebrity problem, caching</small></div></div>
+      <div class="check-item"><div class="check-box"></div><div><span>Design a distributed rate limiter</span><small>Tests: Redis, token bucket algorithm, distributed counters</small></div></div>
+      <div class="check-item"><div class="check-box"></div><div><span>Design Netflix video streaming</span><small>Tests: CDN, adaptive bitrate, storage, encoding pipeline</small></div></div>
+      <div class="check-item"><div class="check-box"></div><div><span>Design Uber/Lyft real-time location system</span><small>Tests: geo-sharding, WebSockets, consistent hashing, matching</small></div></div>
+      <div class="check-item"><div class="check-box"></div><div><span>Design a search autocomplete system</span><small>Tests: trie structure, ranking, caching, CDN edge</small></div></div>
+      <div class="check-item"><div class="check-box"></div><div><span>Design a ChatGPT-like AI application</span><small>Tests: LLM gateway, streaming SSE, conversation storage, RAG</small></div></div>
+      <div class="check-item"><div class="check-box"></div><div><span>Explain CAP theorem with a real example</span><small>Tests: core distributed systems reasoning</small></div></div>
+      <div class="check-item"><div class="check-box"></div><div><span>Explain how Kafka guarantees message ordering</span><small>Tests: partitions, consumer groups, offsets</small></div></div>
+      <div class="check-item"><div class="check-box"></div><div><span>Walk through a database sharding strategy</span><small>Tests: hash vs range sharding, hotspot avoidance, resharding</small></div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built for aspiring <span>System Architects</span> · From Zero to Production-Grade in 8 Weeks</p>
+    <p style="margin-top:8px;font-size:11px;color:#3a3a48;">Study 3–4 hours/day · Build at least 2 side projects · Do 10+ mock interviews</p>
+  </footer>
+
+</div>
+</body>
+</html>
